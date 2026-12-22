@@ -1,0 +1,24 @@
+[
+  {
+    "id": "1",
+    "title": "3 AI prompts for cinematic portraits",
+    "date": "2026-12-20",
+    "category": "AI Tips",
+    "reelUrl": "",
+    "cover": "",
+    "prompt": "cinematic portrait of [subject], shot on 35mm film, moody rim lighting, shallow depth of field, teal and orange color grade, ultra realistic, 8k --ar 4:5",
+    "tools": ["Midjourney", "ChatGPT"],
+    "notes": "Research: cinematic portraits perform better with a single dominant light source and a clear color story (teal/orange or pink/purple). Kept the prompt short on purpose — long prompts confuse the model more than they help."
+  },
+  {
+    "id": "2",
+    "title": "Turning a boring product photo into a poster",
+    "date": "2026-12-21",
+    "category": "Design Prompts",
+    "reelUrl": "",
+    "cover": "",
+    "prompt": "studio product shot of [product] floating, dramatic shadow, gradient background pink to purple, minimal poster design, bold sans-serif typography space for text, award-winning design",
+    "tools": ["Midjourney", "Photoshop"],
+    "notes": "This works best when you describe the mood (dramatic, minimal, loud) before the technical details. Used Photoshop only for text placement after generating the base image."
+  }
+]

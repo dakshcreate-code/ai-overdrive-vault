@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Vault — ai_.overdrive</title>
+<meta name="claude:search" content="A public resource page listing every Instagram reel's AI prompt, the tools used, and research notes behind it, so anyone can see exactly how each piece of content was made. Minimal flat dark UI with a searchable, filterable list of entries that expand into a detail view with a copy-prompt button. Also called a prompt library or build-in-public log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#" class="brand">⚡ ai_<span class="brand-accent">.overdrive</span></a>
+  <a href="https://instagram.com/ai_.overdrive" class="ig-link" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Follow on Instagram</a>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>The Vault</h1>
+    <p>Every reel I post, fully decoded — the exact prompt, the tools, and the research behind it. Free for anyone to use. No "DM for prompt" needed.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="n" id="statCount">0</span><span class="l">breakdowns</span></div>
+      <div class="hero-stat"><span class="n" id="statTools">0</span><span class="l">tools used</span></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="searchInput" type="text" placeholder="Search prompts, tools, topics...">
+    </div>
+    <div class="pill-row" id="pillRow">
+      <button class="pill active" data-cat="">All</button>
+      <button class="pill" data-cat="AI Tips">AI Tips</button>
+      <button class="pill" data-cat="Design Prompts">Design Prompts</button>
+      <button class="pill" data-cat="Crazy Reel">Crazy Reel</button>
+      <button class="pill" data-cat="Other">Other</button>
+    </div>
+  </div>
+
+  <div class="vault-grid" id="vaultGrid"></div>
+  <div class="empty-msg" id="emptyMsg" style="display:none;">No entries match that search.</div>
+</main>
+
+<footer>
+  <span>The Vault — a build-in-public log by ai_.overdrive</span>
+  <div class="footer-socials">
+    <a href="https://instagram.com/ai_.overdrive" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="detailOverlay">
+  <div class="modal detail-modal">
+    <span class="post-category" id="detailCategory"></span>
+    <h3 id="detailTitle"></h3>
+    <div class="detail-date" id="detailDate"></div>
+
+    <label>Prompt used</label>
+    <div class="prompt-box">
+      <pre id="detailPrompt"></pre>
+      <button class="ghost-btn copy-btn" id="copyPromptBtn"><i class="fa-solid fa-copy"></i> Copy</button>
+    </div>
+
+    <label>Tools</label>
+    <div class="tool-chips" id="detailTools"></div>
+
+    <label>Research &amp; notes</label>
+    <p class="detail-notes" id="detailNotes"></p>
+
+    <a id="detailReelLink" class="primary-btn" target="_blank" rel="noopener" style="display:none; margin-top:18px;">
+      <i class="fa-brands fa-instagram"></i> Watch the reel
+    </a>
+
+    <div class="modal-actions" style="justify-content:flex-end;">
+      <button class="ghost-btn" id="closeDetailBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
