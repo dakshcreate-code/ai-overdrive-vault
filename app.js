@@ -114,9 +114,13 @@ function renderGrid() {
   });
 
   emptyMsg.style.display = filtered.length ? 'none' : 'block';
-  emptyMsg.textContent = activeCategory === 'saved' && !filtered.length
-    ? "You haven't saved anything yet — tap the bookmark on a card to save it."
-    : 'No entries match that search.';
+  if (!posts.length) {
+    emptyMsg.textContent = "First breakdown drops soon — check back shortly.";
+  } else if (activeCategory === 'saved' && !filtered.length) {
+    emptyMsg.textContent = "You haven't saved anything yet — tap the bookmark on a card to save it.";
+  } else {
+    emptyMsg.textContent = 'No entries match that search.';
+  }
 
   filtered.forEach((post, idx) => {
     const card = document.createElement('div');
