@@ -4,7 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Vault — ai_.overdrive</title>
+<meta name="description" content="Every reel I post, fully decoded — the exact AI prompt, the tools, and the research behind it. Free for anyone to use.">
 <meta name="claude:search" content="A public resource page listing every Instagram reel's AI prompt, the tools used, and research notes behind it, so anyone can see exactly how each piece of content was made. Minimal flat dark UI with a searchable, filterable list of entries that expand into a detail view with a copy-prompt button. Also called a prompt library or build-in-public log.">
+
+<meta property="og:title" content="The Vault — ai_.overdrive">
+<meta property="og:description" content="Every reel, fully decoded. The exact AI prompt, tools & research behind every post.">
+<meta property="og:image" content="https://ai-overdrive-vault.vercel.app/assets/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,24 +23,41 @@
 <body>
 
 <header class="topbar">
-  <a href="#" class="brand">⚡ ai_<span class="brand-accent">.overdrive</span></a>
-  <a href="https://instagram.com/ai_.overdrive" class="ig-link" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Follow on Instagram</a>
+  <a href="#" class="brand"><span class="brand-bolt">⚡</span> ai_<span class="brand-accent">.overdrive</span></a>
+  <div class="topbar-right">
+    <button class="icon-btn" id="themeToggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    <a href="https://instagram.com/ai_.overdrive" class="ig-link" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Follow on Instagram</a>
+  </div>
 </header>
 
 <main>
+  <div class="intro-banner" id="introBanner" style="display:none;">
+    <span><strong>New here?</strong> This page lists the exact prompt, tools and research behind every reel I post — free to copy, no DM needed.</span>
+    <button id="introClose">&times;</button>
+  </div>
+
   <div class="hero">
+    <svg class="hero-bolt" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="52,18 72,18 54,48 68,48 40,86 48,54 32,54" fill="currentColor"/></svg>
     <h1>The Vault</h1>
     <p>Every reel I post, fully decoded — the exact prompt, the tools, and the research behind it. Free for anyone to use. No "DM for prompt" needed.</p>
     <div class="hero-stats">
       <div class="hero-stat"><span class="n" id="statCount">0</span><span class="l">breakdowns</span></div>
       <div class="hero-stat"><span class="n" id="statTools">0</span><span class="l">tools used</span></div>
+      <div class="hero-stat"><span class="n" id="statCopies">0</span><span class="l">prompts copied</span></div>
+    </div>
+    <div class="hero-actions">
+      <a href="https://instagram.com/ai_.overdrive" target="_blank" rel="noopener" class="primary-btn"><i class="fa-brands fa-instagram"></i> Follow for more</a>
+      <a href="https://instagram.com/ai_.overdrive" target="_blank" rel="noopener" class="ghost-btn"><i class="fa-regular fa-paper-plane"></i> Request a breakdown</a>
     </div>
   </div>
 
   <div class="toolbar">
-    <div class="search-wrap">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input id="searchInput" type="text" placeholder="Search prompts, tools, topics...">
+    <div class="search-row">
+      <div class="search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="searchInput" type="text" placeholder="Search prompts, tools, topics...">
+      </div>
+      <button class="random-btn" id="randomBtn" title="Open a random breakdown"><i class="fa-solid fa-shuffle"></i> Random</button>
     </div>
     <div class="pill-row" id="pillRow">
       <button class="pill active" data-cat="">All</button>
@@ -39,11 +65,26 @@
       <button class="pill" data-cat="Design Prompts">Design Prompts</button>
       <button class="pill" data-cat="Crazy Reel">Crazy Reel</button>
       <button class="pill" data-cat="Other">Other</button>
+      <button class="pill" data-cat="saved"><i class="fa-solid fa-bookmark"></i> Saved</button>
     </div>
   </div>
 
   <div class="vault-grid" id="vaultGrid"></div>
   <div class="empty-msg" id="emptyMsg" style="display:none;">No entries match that search.</div>
+
+  <div class="glossary" id="glossary">
+    <h2>Tools I use</h2>
+    <p class="sub">A quick glossary of everything referenced in these breakdowns.</p>
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </div>
+
+  <div class="request-cta">
+    <div>
+      <h3>Saw a reel but can't find it here yet?</h3>
+      <p>DM me on Instagram and I'll add the breakdown.</p>
+    </div>
+    <a href="https://instagram.com/ai_.overdrive" target="_blank" rel="noopener" class="primary-btn"><i class="fa-brands fa-instagram"></i> DM me</a>
+  </div>
 </main>
 
 <footer>
@@ -53,10 +94,20 @@
   </div>
 </footer>
 
+<div class="sticky-follow" id="stickyFollow">
+  <span>Like what you see?</span>
+  <a href="https://instagram.com/ai_.overdrive" target="_blank" rel="noopener">Follow ai_.overdrive</a>
+</div>
+
 <div class="modal-overlay" id="detailOverlay">
   <div class="modal detail-modal">
-    <span class="post-category" id="detailCategory"></span>
-    <h3 id="detailTitle"></h3>
+    <div class="modal-top-row">
+      <div>
+        <span class="post-category" id="detailCategory"></span>
+        <h3 id="detailTitle"></h3>
+      </div>
+      <button class="bookmark-btn" id="detailBookmarkBtn"><i class="fa-regular fa-bookmark"></i></button>
+    </div>
     <div class="detail-date" id="detailDate"></div>
 
     <label>Prompt used</label>
@@ -75,7 +126,13 @@
       <i class="fa-brands fa-instagram"></i> Watch the reel
     </a>
 
-    <div class="modal-actions" style="justify-content:flex-end;">
+    <div class="related-box" id="relatedBox" style="display:none;">
+      <label>You might also like</label>
+      <div class="related-list" id="relatedList"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="ghost-btn" id="shareBtn"><i class="fa-solid fa-link"></i> Copy link</button>
       <button class="ghost-btn" id="closeDetailBtn">Close</button>
     </div>
   </div>
